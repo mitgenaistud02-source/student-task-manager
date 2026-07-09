@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="static/css/main.css">
+    {%block head_content%} {%endblock%}
+    <title>Document</title>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1 class="logo">Gopal's Web Page</h1>
+            <strong>
+                <nav>
+                    <ul class="menu">
+                        <li><a href="{{url_for('home')}}" class="{{'active' if request.endpoint == 'home'}}">Home</a></li>
+                        <li><a href="{{url_for('about')}}" class="{{'active' if request.endpoint == 'about'}}">About</a></li>
+                        <li><a href="{{url_for('plot')}}" class="{{'active' if request.endpoint == 'plot'}}">Plot</a></li>
+                    </ul>
+                </nav>
+            </strong>
+        </div>
+    </header>
+    <div class="container">
+        {%block content%} {%endblock%}
+    </div>
+</body>
+</html>
